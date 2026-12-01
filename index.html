@@ -184,38 +184,69 @@
 
     <script>
         const form = document.getElementById("loginForm");
-        const message = document.getElementById("message");
+    const message = document.getElementById("message");
 
-        form.addEventListener("submit", function(event) {
-            event.preventDefault();
+    // Login Form Validation
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
 
-            const email = document.getElementById("email").value;
-            const password = document.getElementById("password").value;
+        // Get input values
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
 
-            if (email && password.length >= 6) {
-                message.style.color = "green";
-                message.textContent =
-                    "Login form submitted successfully!";
-            } else {
-                message.style.color = "red";
-                message.textContent =
-                    "Please enter valid details.";
-            }
-        });
-
-        function forgotPassword(event) {
-            event.preventDefault();
-            message.style.color = "#764ba2";
-            message.textContent =
-                "Password reset requires backend integration.";
+        // Check empty fields
+        if (username === "" || email === "" || password === "") {
+            message.style.color = "red";
+            message.textContent = "All fields are required!";
+            return;
         }
 
-        function signUp(event) {
-            event.preventDefault();
-            message.style.color = "#764ba2";
-            message.textContent =
-                "Sign-up page is coming soon!";
+        // Check username length
+        if (username.length < 3) {
+            message.style.color = "red";
+            message.textContent = "Username must contain at least 3 characters!";
+            return;
         }
+
+        // Check email format
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            message.style.color = "red";
+            message.textContent = "Please enter a valid email address!";
+            return;
+        }
+
+        // Check password length
+        if (password.length < 6) {
+            message.style.color = "red";
+            message.textContent = "Password must be at least 6 characters!";
+            return;
+        }
+
+        // Successful frontend validation
+        message.style.color = "green";
+        message.textContent = "Welcome, " + username + "! Login form submitted successfully.";
+    });
+
+    // Forgot Password Function
+    function forgotPassword(event) {
+        event.preventDefault();
+
+        message.style.color = "#764ba2";
+        message.textContent =
+            "Password reset functionality requires backend integration.";
+    }
+
+    // Sign Up Function
+    function signUp(event) {
+        event.preventDefault();
+
+        message.style.color = "#764ba2";
+        message.textContent =
+            "Sign Up functionality is coming soon!";
+    }
     </script>
 
 </body>
